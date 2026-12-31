@@ -11,6 +11,7 @@ export const PORTFOLIO_DATA = {
     location: "Kozhikode, Kerala, India",
     email: "daanishazeez@outlook.com",
     linkedin: "https://www.linkedin.com/in/daanish-abdulazeez",
+    github: "https://github.com/dhaaanishh",
     availability: "Open to Work",
     resumeUrl: "./assets/Daanish_Abdul_Azeez_Resume.pdf",
     resumeFilename: "Daanish_Abdul_Azeez_Resume.pdf",
