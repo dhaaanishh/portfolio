@@ -1,355 +1,354 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daanish Abdul Azeez — Data Analyst Portfolio</title>
-  <meta name="description" content="Data Analyst portfolio of Daanish Abdul Azeez, Kozhikode, Kerala. Skilled in Python, SQL, PostgreSQL, Excel, Power BI, Tableau, and interactive KPI dashboards." />
+  <meta name="description" content="Data Analyst portfolio of Daanish Abdul Azeez, Kozhikode, Kerala. Skilled in Python, SQL, PostgreSQL, Excel, Power BI, and Tableau." />
   <meta name="author" content="Daanish Abdul Azeez" />
 
-  <!-- Open Graph Metadata -->
   <meta property="og:title" content="Daanish Abdul Azeez — Data Analyst Portfolio" />
-  <meta property="og:description" content="Transforming Data into Actionable Business Insights. Explore verified analytics projects, interactive dashboards, and case studies." />
+  <meta property="og:description" content="Transforming Data into Actionable Business Insights. Verified analytics projects, interactive dashboards, and case studies." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_IN" />
 
-  <!-- Custom Favicon (DA Monogram) -->
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
 
-  <!-- Fonts -->
+  <!-- Fonts: Mona Sans (variable wide) + Chivo Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Mona+Sans:wdth,wght@100..125,400..900&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            display: ['Playfair Display', 'Georgia', 'serif'],
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
+            sans: ['Mona Sans', 'sans-serif'],
+            mono: ['Chivo Mono', 'monospace']
           }
         }
       }
     };
   </script>
 
-  <!-- Icons & Charts -->
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
-
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="font-sans antialiased">
-  <!-- Scroll Progress Bar -->
+<body>
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Subtle Desktop Custom Cursor -->
-  <div id="cursor-ring" aria-hidden="true"></div>
+  <!-- Fixed Auto-Hiding Navigation -->
+  <header id="site-nav" class="site-nav">
+    <a href="#hero" class="nav-brand" aria-label="Daanish Abdul Azeez home">
+      <span class="w-8 h-8 rounded-md bg-[#171410] text-[#f1ece4] font-mono text-xs font-semibold flex items-center justify-center">DA</span>
+      <span>Daanish Azeez</span>
+    </a>
 
-  <!-- Sticky Navigation Bar -->
-  <header id="site-nav" class="site-nav fixed top-0 inset-x-0 z-50">
-    <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4">
-      <a href="#hero" class="flex items-center gap-2.5 group shrink-0" aria-label="Daanish Abdul Azeez home">
-        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 font-display font-bold text-base flex items-center justify-center shadow-sm">
-          DA
-        </span>
-        <span class="font-semibold tracking-tight text-sm md:text-[15px] hidden sm:inline">Daanish Azeez</span>
-      </a>
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#tools">Tools</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-      <!-- Desktop Links -->
-      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7 text-sm font-medium opacity-90">
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#analytics" class="nav-link">Analytics</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#education" class="nav-link">Education</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-
-      <!-- Actions -->
-      <div class="flex items-center gap-2.5">
-        <button
-          type="button"
-          data-theme-toggle
-          aria-label="Toggle color theme"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-current/15 text-xs font-medium hover:border-cyan-400/60 transition-colors cursor-pointer"
-        >
-          <i data-theme-icon data-lucide="sun" class="w-3.5 h-3.5"></i>
-          <span data-theme-label class="hidden sm:inline">Light</span>
-        </button>
-
-        <a
-          href="./assets/Daanish_Abdul_Azeez_Resume.pdf"
-          download="Daanish_Abdul_Azeez_Resume.pdf"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition-colors"
-        >
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span>Resume</span>
-        </a>
-
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          class="lg:hidden w-9 h-9 rounded-full border border-current/15 flex items-center justify-center hover:border-cyan-400/60 transition-colors cursor-pointer"
-        >
-          <i data-lucide="menu" class="w-4 h-4"></i>
-        </button>
+    <div class="nav-right">
+      <div class="nav-status">
+        <span class="live-dot"></span>
+        <span class="hidden sm:inline">Open to Work</span>
       </div>
-    </div>
-
-    <!-- Mobile Drawer -->
-    <div id="mobile-drawer" class="hidden lg:hidden border-t border-current/10 px-5 py-4 backdrop-blur-xl">
-      <nav aria-label="Mobile navigation" class="flex flex-col gap-3 text-sm font-medium">
-        <a href="#projects" class="py-1.5 hover:text-cyan-400">Projects</a>
-        <a href="#analytics" class="py-1.5 hover:text-cyan-400">Analytics</a>
-        <a href="#about" class="py-1.5 hover:text-cyan-400">About</a>
-        <a href="#skills" class="py-1.5 hover:text-cyan-400">Skills</a>
-        <a href="#experience" class="py-1.5 hover:text-cyan-400">Experience</a>
-        <a href="#education" class="py-1.5 hover:text-cyan-400">Education</a>
-        <a href="#contact" class="py-1.5 hover:text-cyan-400">Contact</a>
-        <a
-          href="./assets/Daanish_Abdul_Azeez_Resume.pdf"
-          download="Daanish_Abdul_Azeez_Resume.pdf"
-          class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-cyan-400 text-slate-950"
-        >
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          Download Resume
-        </a>
-      </nav>
+      <a href="#contact" class="btn acc nav-cta-desktop" style="min-height: 44px; padding: 4px 4px 4px 16px;">
+        <span class="btn-label"><span>Hire me</span><span>Hire me</span></span>
+        <span class="btn-ico" style="width: 34px; height: 34px;"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+      </a>
+      <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="nav-brand cursor-pointer" style="padding: 8px 14px;">
+        <span class="mono" style="font-size: 11px;">Menu</span>
+      </button>
     </div>
   </header>
 
+  <!-- Full-Bleed Tangerine Mobile Drawer -->
+  <div id="mobile-drawer" aria-hidden="true">
+    <div class="flex flex-col">
+      <a href="#work" class="drawer-link"><span>Work</span><span class="mono text-sm">01</span></a>
+      <a href="#about" class="drawer-link"><span>About</span><span class="mono text-sm">02</span></a>
+      <a href="#analytics" class="drawer-link"><span>Analytics</span><span class="mono text-sm">03</span></a>
+      <a href="#tools" class="drawer-link"><span>Tools</span><span class="mono text-sm">04</span></a>
+      <a href="#resume" class="drawer-link"><span>Resume</span><span class="mono text-sm">05</span></a>
+      <a href="#contact" class="drawer-link"><span>Contact</span><span class="mono text-sm">06</span></a>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#171410]/25">
+      <a href="./assets/Daanish_Abdul_Azeez_Resume.pdf" download="Daanish_Abdul_Azeez_Resume.pdf" class="mono underline">Download Resume ↗</a>
+      <a href="https://www.linkedin.com/in/daanish-abdulazeez" target="_blank" rel="noopener noreferrer" class="mono underline">LinkedIn ↗</a>
+    </div>
+  </div>
+
   <main>
-    <!-- 1. HERO SECTION -->
-    <section id="hero" class="band-hero min-h-[100svh] pt-28 pb-16 md:pt-32 md:pb-20 flex items-center">
-      <!-- Subtle Data Grid + Ambient Orbs -->
-      <div class="bg-data-grid absolute inset-0 pointer-events-none opacity-80" aria-hidden="true"></div>
-      <div class="absolute -top-24 right-[10%] w-80 h-80 rounded-full bg-cyan-500/15 blur-[110px] pointer-events-none" aria-hidden="true"></div>
-      <div class="absolute bottom-0 left-[5%] w-72 h-72 rounded-full bg-blue-600/12 blur-[100px] pointer-events-none" aria-hidden="true"></div>
+    <!-- 1. HERO STUDIO STAGE -->
+    <section id="hero" data-backdrop="bone">
+      <div id="hero-glow" class="hero-glow" aria-hidden="true"></div>
+      <div id="hero-flash" aria-hidden="true"></div>
 
-      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 md:px-8">
-        <!-- Top Status Row -->
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-10 md:mb-14 reveal">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 text-xs font-mono font-medium">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 status-dot"></span>
-            Open to Work · Data Analyst &amp; BI
-          </div>
-          <div class="inline-flex items-center gap-1.5 text-xs font-mono opacity-75">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-500"></i>
-            Kozhikode, Kerala, India
-          </div>
-        </div>
-
-        <!-- Hero Content Grid -->
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-7">
-            <p class="font-mono text-xs md:text-sm uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400 mb-4 reveal">
-              <span id="rotating-title">Data Analyst</span>
-            </p>
-            <h1 class="font-display text-5xl sm:text-6xl xl:text-[4.6rem] font-semibold tracking-tight leading-[1.03] reveal reveal-delay-1">
-              Daanish<br />Abdul Azeez
-            </h1>
-            <p class="font-display text-xl sm:text-2xl md:text-[1.75rem] text-cyan-600 dark:text-cyan-300/95 mt-5 leading-snug max-w-2xl reveal reveal-delay-1">
+      <div class="wrap w-full relative z-10 flex-1 flex flex-col justify-between gap-8">
+        <!-- Top Asymmetric Meta + Pitch -->
+        <div class="flex flex-col md:flex-row justify-between items-start gap-8">
+          <div class="max-w-[390px]">
+            <div class="tag">Frame 00 — Data Analyst</div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-[1.1] m-0">
               Transforming Data into Actionable Business Insights.
+            </h1>
+            <p class="text-sm sm:text-[15px] mt-3 opacity-80 leading-relaxed">
+              Data Analyst with a B.Sc. Computer Science background and hands-on experience in Python, SQL, Excel, Power BI, and Tableau.
             </p>
-            <p class="text-sm sm:text-base opacity-80 mt-5 leading-relaxed max-w-2xl reveal reveal-delay-2">
-              Data Analyst with a B.Sc. Computer Science background and hands-on experience in Python, SQL, Excel, Power BI, and Tableau. Passionate about transforming complex datasets into meaningful insights through analytics, visualization, and interactive dashboards.
-            </p>
+            <div class="flex flex-wrap gap-3 mt-6">
+              <a href="#work" class="btn acc">
+                <span class="btn-label"><span>View my projects</span><span>View my projects</span></span>
+                <span class="btn-ico"><i data-lucide="arrow-down-right" class="w-4 h-4"></i></span>
+              </a>
+              <a href="./assets/Daanish_Abdul_Azeez_Resume.pdf" download="Daanish_Abdul_Azeez_Resume.pdf" class="btn">
+                <span class="btn-label"><span>Download resume</span><span>Download resume</span></span>
+                <span class="btn-ico"><i data-lucide="download" class="w-4 h-4"></i></span>
+              </a>
+            </div>
+          </div>
 
-            <!-- Hero CTAs -->
-            <div class="flex flex-wrap items-center gap-3.5 mt-8 reveal reveal-delay-3">
-              <a
-                href="#projects"
-                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition-all shadow-[0_14px_32px_-12px_rgba(34,211,238,0.6)]"
-              >
-                <span>View My Projects</span>
-                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-              </a>
-              <a
-                href="./assets/Daanish_Abdul_Azeez_Resume.pdf"
-                download="Daanish_Abdul_Azeez_Resume.pdf"
-                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold border border-current/20 hover:border-cyan-400/70 transition-colors"
-              >
-                <i data-lucide="download" class="w-4 h-4"></i>
-                <span>Download Resume</span>
-              </a>
-              <a
-                href="#contact"
-                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-medium border border-current/15 hover:border-cyan-400/50 transition-colors"
-              >
-                <span>Contact Me</span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/daanish-abdulazeez"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                class="w-12 h-12 rounded-full border border-current/20 flex items-center justify-center hover:border-cyan-400 hover:text-cyan-400 transition-colors"
-              >
+          <div class="flex flex-col md:items-end gap-2 mono text-xs">
+            <div class="inline-flex items-center gap-2">
+              <span class="live-dot"></span>
+              <span>Open to Work · Data &amp; BI</span>
+            </div>
+            <div>Kozhikode, Kerala · <span id="live-clock">--:-- IST</span></div>
+            <div class="opacity-70">03 Verified Case Studies · Python / SQL / BI</div>
+            <div class="flex items-center gap-2 mt-2">
+              <a href="#contact" class="px-3 py-1.5 rounded border border-current/25 hover:bg-[#171410] hover:text-[#f1ece4] transition-colors">Contact Me</a>
+              <a href="https://www.linkedin.com/in/daanish-abdulazeez" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-1.5 rounded border border-current/25 hover:bg-[#171410] hover:text-[#f1ece4] transition-colors">
                 <i data-lucide="linkedin" class="w-4 h-4"></i>
               </a>
             </div>
           </div>
+        </div>
 
-          <!-- Hero Right: Glassmorphism Telemetry & Snapshot Card -->
-          <div class="lg:col-span-5 reveal reveal-delay-2">
-            <div class="glass-panel rounded-[2rem] p-6 md:p-7 relative overflow-hidden">
-              <!-- Subtle Ambient Bar Sparkline -->
-              <div class="flex items-center justify-between mb-6">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-blue-600/25 border border-cyan-400/35 flex items-center justify-center font-display text-xl font-bold text-cyan-500 dark:text-cyan-300 shrink-0" title="Optional: replace with profile photo at ./assets/profile.jpg">
-                    DA
-                  </div>
-                  <div>
-                    <div class="text-sm font-semibold">Analytics Snapshot</div>
-                    <div class="text-xs font-mono opacity-70">Olist E-Commerce · Verified</div>
-                  </div>
-                </div>
-                <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 font-mono text-[10px] uppercase tracking-wider">Live Data</span>
-              </div>
+        <!-- Center Stage: Giant Name + Studio Card -->
+        <div class="relative my-auto py-4">
+          <h2 id="hero-giant-name" class="hero-giant-name" aria-label="Daanish Abdul Azeez">
+            DAANISH ABDUL AZEEZ
+          </h2>
 
-              <div class="grid grid-cols-2 gap-3 mb-6">
-                <div class="rounded-2xl border border-current/10 bg-current/[0.03] p-4">
-                  <div class="font-mono text-2xl font-bold">1.55M+</div>
-                  <div class="text-xs opacity-70 mt-1">Records Analyzed</div>
-                </div>
-                <div class="rounded-2xl border border-current/10 bg-current/[0.03] p-4">
-                  <div class="font-mono text-2xl font-bold">R$13.22M+</div>
-                  <div class="text-xs opacity-70 mt-1">Sales Evaluated</div>
-                </div>
-                <div class="rounded-2xl border border-current/10 bg-current/[0.03] p-4">
-                  <div class="font-mono text-2xl font-bold text-emerald-600 dark:text-emerald-400">91.89%</div>
-                  <div class="text-xs opacity-70 mt-1">On-Time Delivery</div>
-                </div>
-                <div class="rounded-2xl border border-current/10 bg-current/[0.03] p-4">
-                  <div class="font-mono text-2xl font-bold text-cyan-600 dark:text-cyan-400">18</div>
-                  <div class="text-xs opacity-70 mt-1">SQL Reports Built</div>
+          <div class="hero-portrait-card p-5 mt-4 md:-mt-10">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-lg bg-[#ff5b2e] text-[#171410] font-bold flex items-center justify-center text-base">DA</div>
+                <div>
+                  <div class="text-sm font-semibold">Daanish Abdul Azeez</div>
+                  <div class="mono text-[10px] text-[#a79d93]">Data Analyst · Olist Snapshot</div>
                 </div>
               </div>
-
-              <!-- Subtle Animated Data Bars -->
-              <div class="rounded-2xl border border-current/10 bg-current/[0.03] p-4">
-                <div class="flex items-center justify-between text-[11px] font-mono opacity-65 mb-3">
-                  <span>Query &amp; BI Signal</span>
-                  <span>Python · SQL · Power BI</span>
-                </div>
-                <div class="h-14 flex items-end gap-2" aria-hidden="true">
-                  <div class="hero-bar flex-1 rounded-t-md bg-gradient-to-t from-blue-500/60 to-cyan-400 h-[48%]"></div>
-                  <div class="hero-bar flex-1 rounded-t-md bg-gradient-to-t from-blue-500/60 to-cyan-400 h-[72%]"></div>
-                  <div class="hero-bar flex-1 rounded-t-md bg-gradient-to-t from-blue-500/60 to-cyan-400 h-[58%]"></div>
-                  <div class="hero-bar flex-1 rounded-t-md bg-gradient-to-t from-blue-500/60 to-cyan-400 h-[90%]"></div>
-                  <div class="hero-bar flex-1 rounded-t-md bg-gradient-to-t from-blue-500/60 to-cyan-400 h-[66%]"></div>
-                  <div class="hero-bar flex-1 rounded-t-md bg-gradient-to-t from-emerald-500/60 to-cyan-300 h-[96%]"></div>
-                  <div class="hero-bar flex-1 rounded-t-md bg-gradient-to-t from-blue-500/60 to-cyan-400 h-[78%]"></div>
-                </div>
+              <span class="mono text-[10px] px-2 py-0.5 rounded bg-[#ff5b2e]/20 text-[#ff5b2e]">REC</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded bg-white/5 p-2.5">
+                <div class="font-mono text-sm font-semibold text-[#ff5b2e]">1.55M+</div>
+                <div class="text-[10px] text-[#a79d93]">Records</div>
               </div>
-              <p class="text-[10px] font-mono opacity-55 mt-3">
-                Note: Profile photo slot ready at <code class="opacity-90">./assets/profile.jpg</code>.
-              </p>
+              <div class="rounded bg-white/5 p-2.5">
+                <div class="font-mono text-sm font-semibold text-white">R$13.2M+</div>
+                <div class="text-[10px] text-[#a79d93]">Sales</div>
+              </div>
+              <div class="rounded bg-white/5 p-2.5">
+                <div class="font-mono text-sm font-semibold text-[#3ddc84]">91.89%</div>
+                <div class="text-[10px] text-[#a79d93]">On-Time</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar: Hint + Backdrop Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <span class="mono text-[11px] opacity-65 hidden md:inline">Move cursor to light the studio · Click backdrop to switch</span>
+          <div class="inline-flex items-center gap-1 p-1 rounded-full bg-[#f6f2ec]/90 border border-[#171410]/15 mx-auto md:mx-0">
+            <button type="button" data-backdrop-btn="bone" class="swatch-btn active">Bone</button>
+            <button type="button" data-backdrop-btn="tangerine" class="swatch-btn">Tangerine</button>
+            <button type="button" data-backdrop-btn="ink" class="swatch-btn">Ink</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME (LIGHT PAPER + SAFELIGHT DARKROOM PRINT) -->
+    <section id="about" class="band-paper band-pad">
+      <div class="wrap">
+        <div class="grid lg:grid-cols-[1.25fr_1fr] gap-12 lg:gap-20 items-center">
+          <div class="reveal">
+            <div class="tag">Frame 01 — About</div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.06]">
+              Analytical mind. <mark class="wipe">Business-first</mark> data storytelling.
+            </h2>
+
+            <div class="grid sm:grid-cols-3 gap-6 my-8 py-6 border-y border-[var(--line)]">
+              <div>
+                <div class="mono text-[11px] text-[var(--dim)]">01 · Identity</div>
+                <div class="font-semibold mt-1">Data Analyst</div>
+              </div>
+              <div>
+                <div class="mono text-[11px] text-[var(--dim)]">02 · Degree</div>
+                <div class="font-semibold mt-1">B.Sc. Computer Science</div>
+              </div>
+              <div>
+                <div class="mono text-[11px] text-[var(--dim)]">03 · Location</div>
+                <div class="font-semibold mt-1">Kozhikode, Kerala</div>
+              </div>
+            </div>
+
+            <p class="text-[var(--dim)] leading-relaxed max-w-2xl">
+              I'm a Data Analyst focused on turning complex, multi-table datasets into clear KPIs and interactive dashboards. Using Python, SQL, Excel, Power BI, and Tableau, I clean raw operational data, uncover patterns through exploratory analysis, and communicate insights stakeholders can act on. My earlier software engineering foundation strengthens my query discipline—while my career is dedicated to Data Analytics and Business Intelligence.
+            </p>
+
+            <div class="flex flex-wrap gap-3 mt-7">
+              <a href="./assets/Daanish_Abdul_Azeez_Resume.pdf" download="Daanish_Abdul_Azeez_Resume.pdf" class="btn ink">
+                <span class="btn-label"><span>Download resume</span><span>Download resume</span></span>
+                <span class="btn-ico"><i data-lucide="download" class="w-4 h-4"></i></span>
+              </a>
+              <a href="https://www.linkedin.com/in/daanish-abdulazeez" target="_blank" rel="noopener noreferrer" class="btn">
+                <span class="btn-label"><span>LinkedIn profile</span><span>LinkedIn profile</span></span>
+                <span class="btn-ico"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Safelight Darkroom Developing Frame -->
+          <div id="safelight-frame" class="safelight-tray reveal order-first lg:order-last">
+            <div class="flex items-center justify-between mono text-[11px] text-[#a79d93] mb-3">
+              <span>SAFELIGHT TRAY · PRINT 01</span>
+              <span class="inline-flex items-center gap-1.5 text-[#ff5b2e]">
+                <span class="w-2 h-2 rounded-full bg-[#ff5b2e]"></span> LED
+              </span>
+            </div>
+            <div class="safelight-print p-6 flex flex-col justify-between">
+              <div id="safelight-veil" class="safelight-veil"></div>
+              <div class="relative z-10 flex items-center justify-between text-[#171410]">
+                <span class="mono text-xs font-semibold px-2 py-1 rounded bg-[#f1ece4]/90">DA · KOZHIKODE</span>
+                <span class="mono text-xs font-semibold">400TX</span>
+              </div>
+              <div class="relative z-10 my-auto py-8 text-[#171410]">
+                <div class="w-20 h-20 rounded-xl bg-[#171410] text-[#f1ece4] font-bold text-3xl flex items-center justify-center mb-4 shadow-lg">
+                  DA
+                </div>
+                <div class="text-2xl font-bold tracking-tight">Daanish Abdul Azeez</div>
+                <div class="text-sm font-medium opacity-85 mt-1">Python · SQL · Power BI · Tableau · Excel</div>
+              </div>
+              <div class="relative z-10 text-xs font-mono text-[#171410]/80">
+                * Optional photo slot: ./assets/profile.jpg
+              </div>
+            </div>
+            <div class="mt-3 pt-2">
+              <div class="flex items-center justify-between mono text-[11px] text-[#a79d93] mb-1.5">
+                <span>DAANISH_PORTRAIT.RAW</span>
+                <span id="safelight-pct">DEVELOPING 20%</span>
+              </div>
+              <div class="h-1.5 w-full rounded bg-white/10 overflow-hidden">
+                <div id="safelight-bar" class="h-full bg-[#ff5b2e] transition-all duration-150" style="width: 20%;"></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. FEATURED PROJECTS (Reference-inspired asymmetric bento grid) -->
-    <section id="projects" class="band-dark py-20 md:py-28">
-      <div class="max-w-7xl mx-auto px-5 md:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+    <!-- 3. SELECTED WORK (DARK INK + 35MM CONTACT SHEET) -->
+    <section id="work" class="band-ink band-pad">
+      <div class="wrap">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
           <div>
-            <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400 mb-3">Selected Work</p>
-            <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-white tracking-tight">
-              Featured Projects
-            </h2>
+            <div class="tag">Frame 02 — Selected Work</div>
+            <h2 class="h2">Featured <em>Projects</em></h2>
           </div>
-          <p class="text-slate-400 text-sm md:text-base max-w-md leading-relaxed">
-            Real analytics case studies built with SQL, Python, Power BI, and machine learning. Click any project for its full workflow and verified findings.
+          <p class="text-sm text-[var(--dim)] max-w-md">
+            Select a 35mm contact frame to inspect verified metrics, SQL/BI workflows, and open the full case study.
           </p>
         </div>
 
-        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-6"></div>
+        <div class="grid lg:grid-cols-[0.62fr_1fr] gap-8 items-start">
+          <!-- Left: 35mm Contact Sheet -->
+          <div class="contact-sheet min-w-0 w-full">
+            <div class="flex items-center justify-between mono text-[11px] pb-3 mb-3 border-b border-[#171410]/15">
+              <span>CONTACT SHEET · ROLL 01</span>
+              <span>03 EXP.</span>
+            </div>
+            <div id="contact-sheet-strip" class="film-strip space-y-3 lg:space-y-3"></div>
+          </div>
+
+          <!-- Right: Active Project Stage -->
+          <div id="active-project-stage" class="min-w-0 w-full rounded-lg border border-white/15 bg-[#1d1916] p-5 sm:p-8"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE ANALYTICS SHOWCASE -->
-    <section id="analytics" class="band-dark pb-20 md:pb-28">
-      <div class="max-w-7xl mx-auto px-5 md:px-8">
-        <div class="rounded-[2.25rem] border border-cyan-500/20 bg-slate-950/75 p-6 sm:p-8 md:p-12 relative overflow-hidden">
-          <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-cyan-500/12 blur-[100px] pointer-events-none" aria-hidden="true"></div>
+    <!-- 4. RESULTS (DARK2 3-COLUMN METRICS) -->
+    <section id="results" class="band-ink2 py-16 md:py-24 border-t border-[var(--line)]">
+      <div class="wrap">
+        <div class="tag">Frame 03 — Verified Impact</div>
+        <div id="results-grid" class="grid md:grid-cols-3 border-t border-[var(--line)] mt-4"></div>
+      </div>
+    </section>
 
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10 relative z-10 reveal">
-            <div>
-              <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400 mb-3">Interactive Data Showcase</p>
-              <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight">
-                Metrics &amp; Visual Storytelling
-              </h2>
-            </div>
-            <p class="text-slate-400 text-sm max-w-md leading-relaxed">
-              Verified KPIs from the Olist E-Commerce analytics project, paired with interactive charts and clear labeling between real metrics and illustrative demo data.
-            </p>
+    <!-- 5. CAPABILITIES & INTERACTIVE ANALYTICS SHOWCASE (LIGHT PAPER + STICKY CHART.JS) -->
+    <section id="analytics" class="band-paper band-pad">
+      <div class="wrap">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <div class="tag">Frame 04 — Analytics Showcase</div>
+            <h2 class="h2">Interactive <em>Insights</em></h2>
           </div>
+          <p class="text-sm text-[var(--dim)] max-w-md">
+            Click any capability row or chart mode below. Verified Olist metrics are strictly separated from clearly labeled sample demo data.
+          </p>
+        </div>
 
-          <!-- Animated KPI Counters -->
-          <div id="kpi-counters-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 md:gap-4 mb-8 relative z-10"></div>
+        <div class="grid lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-14 items-start">
+          <div id="capabilities-list" class="min-w-0"></div>
 
-          <!-- Charts Bento -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 relative z-10">
-            <!-- Bar / Trend Interactive Chart with Mode Switcher -->
-            <div class="lg:col-span-7 rounded-3xl border border-slate-800 bg-slate-900/65 p-5 sm:p-6">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                <div class="space-y-2">
-                  <span id="bar-chart-badge" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                    VERIFIED PROJECT METRICS
-                  </span>
-                  <p id="bar-chart-subtitle" class="text-xs text-slate-400 leading-relaxed max-w-md">
-                    Exact deliverable and tool counts sourced directly from Daanish's verified projects and profile.
-                  </p>
-                </div>
-                <div class="inline-flex items-center gap-1 p-1 rounded-full bg-slate-950/90 border border-slate-800 self-start shrink-0">
-                  <button type="button" data-chart-tab="verified" class="chart-tab active px-3.5 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer">
-                    Verified
-                  </button>
-                  <button type="button" data-chart-tab="sample" class="chart-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-300 whitespace-nowrap shrink-0 cursor-pointer">
-                    Sample Demo
-                  </button>
-                </div>
+          <!-- Sticky Chart.js Showcase Stage -->
+          <div class="min-w-0 w-full lg:sticky lg:top-24 rounded-lg bg-[#171410] text-[#f1ece4] p-5 sm:p-7 border border-[#171410]">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/15">
+              <div class="min-w-0">
+                <span id="chart-badge" class="mono text-[11px] px-2.5 py-1 rounded bg-[#1fae6b]/20 text-[#3ddc84] inline-block">VERIFIED PROJECT METRICS</span>
+                <p id="chart-caption" class="text-xs text-[#a79d93] mt-2">Sourced directly from Daanish's Olist &amp; Student Dashboard projects.</p>
               </div>
-              <div class="h-64 md:h-72 relative">
-                <canvas id="analyticsBarChart" aria-label="Interactive analytics bar chart"></canvas>
+              <div class="inline-flex gap-1 p-1 rounded bg-white/10 shrink-0">
+                <button type="button" data-chart-mode="verified" class="chart-mode-btn active px-3 py-1 rounded text-xs font-mono cursor-pointer whitespace-nowrap">Verified</button>
+                <button type="button" data-chart-mode="sample" class="chart-mode-btn px-3 py-1 rounded text-xs font-mono cursor-pointer whitespace-nowrap">Sample Demo</button>
               </div>
             </div>
 
-            <!-- Two Verified Donut Charts -->
-            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
-              <div class="rounded-3xl border border-slate-800 bg-slate-900/65 p-5 flex items-center gap-5">
-                <div class="w-28 h-28 shrink-0 relative">
+            <div class="h-56 sm:h-64 relative mb-6">
+              <canvas id="analyticsBarChart" aria-label="Interactive analytics bar chart"></canvas>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-5 border-t border-white/15">
+              <div class="flex items-center gap-3.5">
+                <div class="w-20 h-20 relative shrink-0">
                   <canvas id="deliveryDonutChart" aria-label="On-time delivery donut chart"></canvas>
-                  <div class="absolute inset-0 flex items-center justify-center font-mono text-sm font-bold text-white pointer-events-none">91.89%</div>
+                  <div class="absolute inset-0 flex items-center justify-center font-mono text-xs font-semibold">91.89%</div>
                 </div>
                 <div>
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400">Verified · Olist</span>
-                  <h3 class="text-base font-semibold text-white mt-0.5">On-Time Delivery</h3>
-                  <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">91.89% of orders met target delivery SLA; 8.11% fell outside target window.</p>
+                  <div class="mono text-[10px] text-[#3ddc84]">Verified · Olist</div>
+                  <div class="text-sm font-semibold">On-Time Delivery</div>
+                  <div class="text-xs text-[#a79d93]">8.11% outside SLA</div>
                 </div>
               </div>
-
-              <div class="rounded-3xl border border-slate-800 bg-slate-900/65 p-5 flex items-center gap-5">
-                <div class="w-28 h-28 shrink-0 relative">
+              <div class="flex items-center gap-3.5">
+                <div class="w-20 h-20 relative shrink-0">
                   <canvas id="retentionDonutChart" aria-label="Repeat customers donut chart"></canvas>
-                  <div class="absolute inset-0 flex items-center justify-center font-mono text-sm font-bold text-cyan-300 pointer-events-none">3%</div>
+                  <div class="absolute inset-0 flex items-center justify-center font-mono text-xs font-semibold text-[#ff5b2e]">3%</div>
                 </div>
                 <div>
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-400">Verified · Olist</span>
-                  <h3 class="text-base font-semibold text-white mt-0.5">Repeat Customers</h3>
-                  <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">3% repeat buyer rate vs. 97% one-time buyers—highlighting a clear retention opportunity.</p>
+                  <div class="mono text-[10px] text-[#ff5b2e]">Verified · Olist</div>
+                  <div class="text-sm font-semibold">Repeat Customers</div>
+                  <div class="text-xs text-[#a79d93]">97% one-time buyers</div>
                 </div>
               </div>
             </div>
@@ -358,222 +357,252 @@
       </div>
     </section>
 
-    <!-- 4. ABOUT ME & 5. TECHNICAL SKILLS (Contrasting Rounded Card Band) -->
-    <div class="max-w-[96rem] mx-auto px-3 sm:px-5">
-      <section id="about" class="band-light py-20 md:py-28 px-5 sm:px-8 md:px-14">
-        <div class="max-w-6xl mx-auto">
-          <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div class="lg:col-span-5 reveal">
-              <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-600 dark:text-cyan-400 mb-3">About Me</p>
-              <h2 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">
-                Analytical mind.<br />Business-first focus.
-              </h2>
-            </div>
-
-            <div class="lg:col-span-7 space-y-5 text-sm sm:text-base leading-relaxed opacity-85 reveal reveal-delay-1">
-              <p>
-                I'm a <strong>Data Analyst</strong> based in Kozhikode, Kerala, grounded in a <strong>B.Sc. in Computer Science</strong> from Calicut University. My focus sits at the intersection of analytical thinking, structured problem-solving, and clear visual communication.
-              </p>
-              <p>
-                Across my analytics training, internship, and hands-on projects, I work with <strong>Python, SQL, PostgreSQL, Excel, Power BI, and Tableau</strong> to clean messy datasets, uncover patterns through exploratory analysis, and build KPI-driven dashboards stakeholders can act on.
-              </p>
-              <p>
-                My earlier software engineering foundation helps me write clean, maintainable queries and understand how data flows through real applications—while keeping my career squarely focused on <strong>Data Analytics and Business Intelligence</strong>.
-              </p>
-
-              <div class="grid grid-cols-2 gap-4 pt-5 border-t border-current/10">
-                <div>
-                  <div class="font-mono text-[11px] uppercase tracking-wider opacity-60">Career Focus</div>
-                  <div class="font-semibold mt-1">Data Analytics &amp; BI</div>
-                </div>
-                <div>
-                  <div class="font-mono text-[11px] uppercase tracking-wider opacity-60">Academic Base</div>
-                  <div class="font-semibold mt-1">B.Sc. Computer Science</div>
-                </div>
-                <div>
-                  <div class="font-mono text-[11px] uppercase tracking-wider opacity-60">Core Stack</div>
-                  <div class="font-semibold mt-1">Python · SQL · Power BI · Tableau</div>
-                </div>
-                <div>
-                  <div class="font-mono text-[11px] uppercase tracking-wider opacity-60">Location</div>
-                  <div class="font-semibold mt-1">Kozhikode, Kerala, India</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Technical Skills -->
-          <div id="skills" class="mt-20 pt-16 border-t border-current/10 scroll-mt-24">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
-              <div>
-                <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-600 dark:text-cyan-400 mb-3">Capabilities</p>
-                <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">
-                  Technical Skills
-                </h2>
-              </div>
-              <p class="text-sm opacity-75 max-w-md">
-                Grouped by discipline—intentionally without arbitrary percentage bars.
-              </p>
-            </div>
-            <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6"></div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- 6. PROFESSIONAL EXPERIENCE (Scroll-linked SVG Vertical Timeline) -->
-    <section id="experience" class="band-dark py-20 md:py-28">
-      <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <!-- 6. PROCESS (DARK2 + TILTED CALL SHEET + ON SET MONITOR) -->
+    <section id="process" class="band-ink2 band-pad">
+      <div class="wrap">
         <div class="mb-12 reveal">
-          <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400 mb-3">Career Journey</p>
-          <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-white tracking-tight">
-            Professional Experience
-          </h2>
+          <div class="tag">Frame 05 — Workflow</div>
+          <h2 class="h2">How I work <em>with data</em></h2>
         </div>
 
-        <div id="experience-timeline-wrap" class="relative grid grid-cols-1 md:grid-cols-[44px_1fr] gap-6 md:gap-8">
-          <!-- Scroll-linked Vertical SVG Track (Desktop) -->
-          <div class="hidden md:flex justify-center relative" aria-hidden="true">
-            <svg viewBox="0 0 24 300" class="w-6 h-full min-h-[260px]" preserveAspectRatio="none">
-              <line x1="12" y1="12" x2="12" y2="288" stroke="rgba(148,163,184,0.22)" stroke-width="2" stroke-linecap="round" />
-              <line id="timeline-progress-line" x1="12" y1="12" x2="12" y2="288" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" />
-              <circle id="timeline-dot" cx="12" cy="12" r="5" fill="#22d3ee" />
-            </svg>
+        <div class="grid lg:grid-cols-[1fr_320px] gap-10 items-start">
+          <div class="call-sheet reveal">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-[#171410]/20">
+              <div class="mono text-xs font-semibold">CALL SHEET · ANALYTICS PIPELINE</div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded border border-[#171410]/30 -rotate-2">PRODUCTION: DAANISH</span>
+            </div>
+            <div id="call-sheet-steps" class="divide-y divide-[#171410]/15"></div>
           </div>
-          <div id="experience-list" class="space-y-6"></div>
+
+          <div class="hidden lg:block sticky top-32 rounded-lg border border-white/15 bg-[#12100e] p-6">
+            <div class="flex items-center justify-between mono text-xs text-[#a79d93] mb-4">
+              <span class="inline-flex items-center gap-2 text-[#ff5b2e]"><span class="w-2 h-2 rounded-full bg-[#ff5b2e]"></span> ON SET</span>
+              <span id="onset-counter">01 / 04</span>
+            </div>
+            <div id="onset-title" class="text-xl font-bold mb-4">Scene 1/4 · Ingest &amp; Audit</div>
+            <div class="flex gap-2">
+              <div class="onset-bar h-1.5 flex-1 rounded bg-[#ff5b2e]"></div>
+              <div class="onset-bar h-1.5 flex-1 rounded bg-white/15"></div>
+              <div class="onset-bar h-1.5 flex-1 rounded bg-white/15"></div>
+              <div class="onset-bar h-1.5 flex-1 rounded bg-white/15"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. EDUCATION -->
-    <div class="max-w-[96rem] mx-auto px-3 sm:px-5 mb-14 md:mb-20">
-      <section id="education" class="band-light py-16 md:py-24 px-5 sm:px-8 md:px-14">
-        <div class="max-w-6xl mx-auto">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
-            <div>
-              <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-600 dark:text-cyan-400 mb-3">Academic Timeline</p>
-              <h2 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight">Education</h2>
-            </div>
-            <p class="text-sm opacity-75 max-w-md">
-              Combining a Computer Science degree foundation with specialized hands-on Data Analytics training.
+    <!-- 7. TECHNICAL SKILLS / TOOLS WORKBENCH (LIGHT PAPER + DRAGGABLE TAGS) -->
+    <section id="tools" class="band-paper band-pad">
+      <div class="wrap">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <div class="tag">Frame 06 — Tools &amp; Stack</div>
+            <h2 class="h2">The <mark class="wipe">Toolkit</mark></h2>
+          </div>
+          <p class="text-sm text-[var(--dim)] max-w-md">
+            Real skills grouped by discipline—no fabricated percentage bars. Drag any luggage tag around the workbench.
+          </p>
+        </div>
+
+        <div id="workbench-board" class="workbench grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#171410]/15"></div>
+      </div>
+    </section>
+
+    <!-- 8. RESUME / END CREDITS (DARK INK + TIMECODE) -->
+    <section id="resume" class="band-ink band-pad">
+      <div class="wrap">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <div class="tag">Frame 07 — Experience &amp; Education</div>
+            <h2 class="h2">End <em>Credits</em></h2>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="./assets/Daanish_Abdul_Azeez_Resume.pdf" download="Daanish_Abdul_Azeez_Resume.pdf" class="btn acc">
+              <span class="btn-label"><span>Download resume</span><span>Download resume</span></span>
+              <span class="btn-ico"><i data-lucide="download" class="w-4 h-4"></i></span>
+            </a>
+            <a href="https://www.linkedin.com/in/daanish-abdulazeez" target="_blank" rel="noopener noreferrer" class="btn">
+              <span class="btn-label"><span>LinkedIn</span><span>LinkedIn</span></span>
+              <span class="btn-ico"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="credits-screen">
+          <div class="flex items-center justify-between px-5 py-3 border-b border-white/10 mono text-[11px] text-[#a79d93]">
+            <span>END CREDITS · REEL 06 · 24 FPS</span>
+            <span id="credits-tc">TC 00:01:36:00</span>
+          </div>
+          <div id="credits-list" class="p-6 sm:p-10 space-y-10 max-w-4xl mx-auto"></div>
+          <div class="px-5 py-3 border-t border-white/10 mono text-[11px] text-center text-[#a79d93]">
+            DATA ANALYTICS · BUSINESS INTELLIGENCE · COMPUTER SCIENCE
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ (LIGHT PAPER) -->
+    <section id="faq" class="band-paper band-pad">
+      <div class="wrap">
+        <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16 items-start">
+          <div class="lg:sticky lg:top-28 reveal">
+            <div class="tag">Frame 08 — FAQ</div>
+            <h2 class="h2">Quick <em>answers</em></h2>
+            <p class="text-sm text-[var(--dim)] mt-4 max-w-sm">
+              Key details for recruiters and hiring managers evaluating my Data Analyst background.
             </p>
           </div>
-          <div id="education-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+          <div id="faq-list"></div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+
+    <!-- 10. CONTACT (FULL-BLEED TANGERINE + ON AIR + PERFORATED TICKETS) -->
+    <section id="contact" class="band-acc band-pad">
+      <div class="wrap">
+        <div class="grid lg:grid-cols-[1fr_340px] gap-12 items-start">
+          <div>
+            <div class="tag">Frame 09 — Contact</div>
+            <h2 class="text-5xl sm:text-6xl lg:text-[92px] font-bold tracking-tight leading-[0.92] m-0">
+              Let's turn data<br />into <span class="underline decoration-[4px] underline-offset-8">impact.</span>
+            </h2>
+            <p class="text-base sm:text-lg mt-5 max-w-xl text-[#3a1a0e]">
+              Available for Data Analyst and Business Intelligence roles. Pick a ticket on the right or open the form below.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 mt-7">
+              <button id="toggle-contact-form" type="button" class="btn ink">
+                <span class="btn-label"><span>Send a message</span><span>Send a message</span></span>
+                <span class="btn-ico"><i data-lucide="mail" class="w-4 h-4"></i></span>
+              </button>
+              <button type="button" data-copy-email class="inline-flex items-center gap-3 px-4 py-3 rounded-[10px] border border-[#171410]/35 bg-[#f1ece4]/55 hover:bg-[#f1ece4] transition-colors cursor-pointer">
+                <span class="text-sm font-semibold">daanishazeez@outlook.com</span>
+                <span data-copy-badge class="mono text-[10px] px-2 py-0.5 rounded bg-[#171410] text-[#f1ece4]">Copy</span>
+              </button>
+            </div>
+
+            <!-- Expandable Inline Form -->
+            <div id="contact-drawer" class="inline-drawer mt-6">
+              <div>
+                <form id="contact-form" novalidate class="rounded-lg bg-[#f1ece4]/75 p-6 border border-[#171410]/20 space-y-4">
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <input name="name" type="text" required placeholder="Your name" class="underline-input" />
+                    <input name="email" type="email" required placeholder="Email address" class="underline-input" />
+                  </div>
+                  <input id="contact-subject" name="subject" type="text" required placeholder="Subject (e.g., Data Analyst Role)" class="underline-input" />
+                  <textarea name="message" rows="3" required placeholder="Tell me about the opportunity or project..." class="underline-input resize-y"></textarea>
+                  <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button id="contact-submit-btn" type="submit" class="btn ink" style="min-height: 46px;">
+                      <span class="btn-label"><span>Send message</span><span>Send message</span></span>
+                      <span class="btn-ico" style="width: 34px; height: 34px;"><i data-lucide="send" class="w-4 h-4"></i></span>
+                    </button>
+                    <a href="./assets/Daanish_Abdul_Azeez_Resume.pdf" download="Daanish_Abdul_Azeez_Resume.pdf" class="mono text-xs underline">Download Resume PDF ↗</a>
+                  </div>
+                  <div id="form-feedback" class="hidden" role="status"></div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hanging ON AIR + Perforated Tickets -->
+          <div class="flex flex-col items-center lg:items-stretch gap-5">
+            <div class="hidden lg:block w-[2px] h-12 bg-[#171410] mx-auto -mt-12"></div>
+            <div class="text-center">
+              <div class="onair-sign">ON AIR</div>
+              <div class="mono text-[11px] mt-2 text-[#3a1a0e]">Studio 1 · Kozhikode, Kerala</div>
+            </div>
+            <div class="space-y-3 w-full">
+              <button type="button" data-ticket="Data Analyst Full-Time Role" class="ticket-btn -rotate-1">
+                <div class="mono text-[10px] text-[#625a52]">SEAT NO.01 · FULL-TIME</div>
+                <div class="font-bold text-base mt-0.5">Data Analyst Role →</div>
+              </button>
+              <button type="button" data-ticket="Business Intelligence / Dashboard Project" class="ticket-btn rotate-1">
+                <div class="mono text-[10px] text-[#625a52]">SEAT NO.02 · BI &amp; DASHBOARDS</div>
+                <div class="font-bold text-base mt-0.5">Power BI &amp; Tableau →</div>
+              </button>
+              <button type="button" data-ticket="Analytics Internship / Collaboration" class="ticket-btn -rotate-1">
+                <div class="mono text-[10px] text-[#625a52]">SEAT NO.03 · COLLABORATION</div>
+                <div class="font-bold text-base mt-0.5">Analytics Collaboration →</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- 8. CONTACT / FOOTER BAND -->
-  <footer id="contact" class="band-contact pt-20 md:pt-28 pb-12">
-    <div class="max-w-6xl mx-auto px-5 md:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
-        <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400 mb-4">Available for Opportunities</p>
-        <h2 class="font-display text-4xl sm:text-6xl md:text-7xl font-semibold text-white tracking-tight leading-[1.05]">
-          Let's Turn Data into Impact.
-        </h2>
-        <p class="text-slate-300 mt-5 text-sm sm:text-base leading-relaxed">
-          Open to <strong>Data Analyst</strong> and <strong>Business Intelligence</strong> roles. Reach out directly by email, connect on LinkedIn, or send a message below.
-        </p>
+  <!-- 11. FOOTER (DARK INK + CLAPPERBOARD SLATE) -->
+  <footer id="foot" class="band-ink py-16 md:py-20">
+    <div class="wrap">
+      <div class="grid lg:grid-cols-[360px_1fr] gap-10 items-center pb-14 border-b border-white/15">
+        <!-- Cinema Clapperboard -->
+        <div>
+          <div class="clapper-arm"></div>
+          <div class="clapper-slate p-4 mono text-[11px]">
+            <div class="grid grid-cols-2 gap-3 pb-2 border-b border-white/15">
+              <div><span class="text-[#a79d93] block text-[9px]">PRODUCTION</span>DAANISH AZEEZ</div>
+              <div><span class="text-[#a79d93] block text-[9px]">ROLE</span>DATA ANALYST</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-2">
+              <div><span class="text-[#a79d93] block text-[9px]">ROLL</span>01</div>
+              <div><span class="text-[#a79d93] block text-[9px]">TAKE</span>03</div>
+              <div><span class="text-[#a79d93] block text-[9px]">LOC</span>KL, IN</div>
+            </div>
+          </div>
+        </div>
 
-        <div class="mt-7">
-          <a href="mailto:daanishazeez@outlook.com" class="font-display text-xl sm:text-3xl font-semibold text-cyan-300 hover:text-cyan-200 transition-colors break-all">
+        <div>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight">That's a wrap.</h2>
+          <p class="text-[var(--dim)] mt-2">Thanks for reviewing my analytics portfolio. Let's connect.</p>
+          <a href="mailto:daanishazeez@outlook.com" class="inline-block text-xl sm:text-3xl font-bold text-[#ff5b2e] hover:underline mt-4 break-all">
             daanishazeez@outlook.com
           </a>
         </div>
+      </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
-          <button
-            type="button"
-            data-copy-email
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-600/80 text-white hover:border-cyan-400 transition-colors cursor-pointer"
-          >
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            Copy Email
-          </button>
-          <a
-            href="./assets/Daanish_Abdul_Azeez_Resume.pdf"
-            download="Daanish_Abdul_Azeez_Resume.pdf"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition-colors"
-          >
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            Download Resume
-          </a>
-          <a
-            href="https://www.linkedin.com/in/daanish-abdulazeez"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold border border-slate-600/80 text-slate-100 hover:border-cyan-400 hover:text-cyan-300 transition-colors"
-          >
-            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
-            LinkedIn
-          </a>
+      <div class="grid sm:grid-cols-3 gap-8 py-10 border-b border-white/15 text-sm">
+        <div>
+          <div class="mono text-xs text-[#a79d93] mb-3">Work</div>
+          <ul class="space-y-2">
+            <li><a href="#work" class="hover:text-[#ff5b2e] transition-colors">Olist E-Commerce Analytics</a></li>
+            <li><a href="#work" class="hover:text-[#ff5b2e] transition-colors">Student Analytics Dashboard</a></li>
+            <li><a href="#work" class="hover:text-[#ff5b2e] transition-colors">AI Fracture Detection</a></li>
+          </ul>
         </div>
-
-        <p class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 mt-5">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-400"></i>
-          Kozhikode, Kerala, India
-        </p>
+        <div>
+          <div class="mono text-xs text-[#a79d93] mb-3">Sections</div>
+          <ul class="space-y-2">
+            <li><a href="#about" class="hover:text-[#ff5b2e] transition-colors">About →</a></li>
+            <li><a href="#analytics" class="hover:text-[#ff5b2e] transition-colors">Interactive Analytics →</a></li>
+            <li><a href="#tools" class="hover:text-[#ff5b2e] transition-colors">Technical Toolkit →</a></li>
+            <li><a href="#resume" class="hover:text-[#ff5b2e] transition-colors">Experience &amp; Education →</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="mono text-xs text-[#a79d93] mb-3">Elsewhere</div>
+          <ul class="space-y-2">
+            <li><a href="https://www.linkedin.com/in/daanish-abdulazeez" target="_blank" rel="noopener noreferrer" class="hover:text-[#ff5b2e] transition-colors">LinkedIn ↗</a></li>
+            <li><a href="./assets/Daanish_Abdul_Azeez_Resume.pdf" download="Daanish_Abdul_Azeez_Resume.pdf" class="hover:text-[#ff5b2e] transition-colors">Download Resume PDF ↗</a></li>
+            <li><a href="mailto:daanishazeez@outlook.com" class="hover:text-[#ff5b2e] transition-colors">Email ↗</a></li>
+          </ul>
+        </div>
       </div>
 
-      <!-- Contact Form -->
-      <div class="max-w-2xl mx-auto rounded-3xl border border-slate-800 bg-slate-900/55 p-6 sm:p-8 backdrop-blur-md reveal">
-        <h3 class="font-display text-2xl font-semibold text-white mb-1">Send a Message</h3>
-        <p class="text-xs text-slate-400 mb-6">
-          Fields are validated locally. If no external backend is connected yet, submitting prepares a pre-filled email draft honestly (no fake confirmation).
-        </p>
-
-        <form id="contact-form" novalidate class="space-y-4">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="contact-name" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Name</label>
-              <input id="contact-name" name="name" type="text" required placeholder="Your name" class="contact-input w-full rounded-xl px-4 py-3 text-sm" />
-            </div>
-            <div>
-              <label for="contact-email" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Email</label>
-              <input id="contact-email" name="email" type="email" required placeholder="you@company.com" class="contact-input w-full rounded-xl px-4 py-3 text-sm" />
-            </div>
-          </div>
-          <div>
-            <label for="contact-subject" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Subject</label>
-            <input id="contact-subject" name="subject" type="text" required placeholder="Data Analyst Opportunity" class="contact-input w-full rounded-xl px-4 py-3 text-sm" />
-          </div>
-          <div>
-            <label for="contact-message" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Message</label>
-            <textarea id="contact-message" name="message" rows="4" required placeholder="Tell me about the role, project, or dataset..." class="contact-input w-full rounded-xl px-4 py-3 text-sm resize-y"></textarea>
-          </div>
-          <button
-            id="contact-submit-btn"
-            type="submit"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-sm font-semibold bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition-colors cursor-pointer"
-          >
-            Send Message
-          </button>
-        </form>
-        <div id="form-feedback" class="hidden" role="status" aria-live="polite"></div>
-      </div>
-
-      <div class="mt-16 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <span class="font-display text-sm text-slate-300">Daanish Abdul Azeez</span>
-        <span class="font-mono">Data Analyst · Kozhikode, Kerala, India</span>
+      <div class="pt-6 flex flex-wrap items-center justify-between gap-4 mono text-xs text-[#a79d93]">
+        <span>© 2026 Daanish Abdul Azeez</span>
+        <span class="inline-flex items-center gap-2"><span class="live-dot"></span> Kozhikode, India</span>
+        <a href="#hero" class="hover:text-[#ff5b2e]">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
   <!-- Case Study Modal -->
-  <div
-    id="project-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Project case study details"
-    class="modal-backdrop hidden fixed inset-0 z-[80] overflow-y-auto p-4 sm:p-6 md:p-10 flex items-start justify-center"
-  >
-    <div id="project-modal-content" class="w-full max-w-3xl rounded-3xl border border-slate-700/80 bg-[#070d1c] p-6 sm:p-8 shadow-2xl my-auto"></div>
+  <div id="project-modal" role="dialog" aria-modal="true" aria-label="Project case study" class="modal-backdrop hidden fixed inset-0 z-[110] overflow-y-auto p-4 sm:p-8 flex items-start justify-center">
+    <div id="project-modal-content" class="w-full max-w-3xl rounded-lg border border-white/15 bg-[#171410] text-[#f1ece4] p-6 sm:p-8 my-auto shadow-2xl"></div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="is-hidden fixed bottom-6 right-6 z-[95] rounded-full border border-cyan-400/40 bg-slate-950/95 px-4 py-2.5 text-xs font-mono text-cyan-200 shadow-xl flex items-center gap-2">
-    <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+  <div id="toast" class="is-hidden fixed bottom-6 right-6 z-[120] rounded-lg bg-[#171410] text-[#f1ece4] border border-[#ff5b2e] px-4 py-2.5 mono text-xs shadow-xl">
     <span id="toast-text">Copied</span>
   </div>
 

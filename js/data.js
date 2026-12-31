@@ -1,212 +1,147 @@
 /**
  * Single source of truth for Daanish Abdul Azeez's Data Analyst Portfolio.
- * Update projects, skills, certifications, or form config here without touching UI logic.
  */
 
 export const PORTFOLIO_DATA = {
   profile: {
     name: "Daanish Abdul Azeez",
+    shortName: "Daanish Azeez",
     initials: "DA",
     title: "Data Analyst",
-    rotatingTitles: [
-      "Data Analyst",
-      "BI & Dashboard Developer",
-      "SQL & Python Analyst",
-      "Data Storyteller"
-    ],
     location: "Kozhikode, Kerala, India",
     email: "daanishazeez@outlook.com",
     linkedin: "https://www.linkedin.com/in/daanish-abdulazeez",
     availability: "Open to Work",
-    availabilityNote: "Available for Data Analyst and Business Intelligence opportunities.",
     resumeUrl: "./assets/Daanish_Abdul_Azeez_Resume.pdf",
     resumeFilename: "Daanish_Abdul_Azeez_Resume.pdf",
-    /** Optional: add your photo to ./assets/profile.jpg and set hasPhoto: true */
-    photoUrl: "./assets/profile.jpg",
-    hasPhoto: false,
     heroHeadline: "Transforming Data into Actionable Business Insights.",
     heroDescription:
-      "Data Analyst with a B.Sc. Computer Science background and hands-on experience in Python, SQL, Excel, Power BI, and Tableau. Passionate about transforming complex datasets into meaningful insights through analytics, visualization, and interactive dashboards.",
-    contactHeadline: "Let's Turn Data into Impact.",
-    /**
-     * Optional Formspree endpoint to submit the contact form directly without opening an email client.
-     * Example: "https://formspree.io/f/yourFormId"
-     * Leave empty ("") to keep honest mailto draft handoff (no fake success message).
-     */
+      "Data Analyst with a B.Sc. Computer Science background and hands-on experience in Python, SQL, Excel, Power BI, and Tableau.",
+    contactHeadline: "Let's turn data into impact.",
     formspreeEndpoint: ""
   },
 
-  verifiedKpis: [
+  verifiedResults: [
     {
-      id: "records",
-      label: "Records Analyzed",
-      value: 1.55,
-      decimals: 2,
-      suffix: "M+",
-      source: "Olist E-Commerce Project",
-      detail: "Relational e-commerce transactions & event logs"
+      metric: "1.55M+",
+      title: "Records Analyzed",
+      detail: "Relational e-commerce transactions & event logs integrated across 9 Olist tables in PostgreSQL."
     },
     {
-      id: "sales",
-      label: "Sales Analyzed",
-      value: 13.22,
-      decimals: 2,
-      prefix: "R$",
-      suffix: "M+",
-      source: "Olist E-Commerce Project",
-      detail: "Brazilian e-commerce revenue evaluated"
+      metric: "R$13.22M+",
+      title: "Sales Evaluated",
+      detail: "Revenue, payment, and retention patterns distilled into 18 structured SQL analytical reports."
     },
     {
-      id: "ontime",
-      label: "On-Time Delivery",
-      value: 91.89,
-      decimals: 2,
-      suffix: "%",
-      source: "Olist E-Commerce Project",
-      detail: "Orders delivered within promised SLA"
-    },
-    {
-      id: "datasets",
-      label: "Relational Datasets",
-      value: 9,
-      decimals: 0,
-      suffix: "",
-      source: "Olist E-Commerce Project",
-      detail: "Integrated into a unified SQL schema"
-    },
-    {
-      id: "reports",
-      label: "Analytical Reports",
-      value: 18,
-      decimals: 0,
-      suffix: "",
-      source: "Olist E-Commerce Project",
-      detail: "Business intelligence SQL outputs generated"
-    },
-    {
-      id: "repeat",
-      label: "Repeat Customers",
-      value: 3,
-      decimals: 0,
-      suffix: "%",
-      source: "Olist E-Commerce Project",
-      detail: "Key retention opportunity identified"
+      metric: "91.89%",
+      title: "On-Time Delivery",
+      detail: "Fulfillment SLA reliability measured alongside a 3% repeat-customer retention opportunity."
     }
   ],
 
-  about: {
-    lead: "I turn raw, multi-source data into clear narratives that help teams make faster, smarter decisions.",
-    paragraphs: [
-      "I'm a Data Analyst based in Kozhikode, Kerala, grounded in a B.Sc. in Computer Science from Calicut University. My focus sits at the intersection of analytical thinking, structured problem-solving, and clear visual communication.",
-      "Across internships and hands-on projects, I work with Python, SQL, PostgreSQL, Excel, Power BI, and Tableau to clean messy datasets, uncover patterns through exploratory analysis, and build KPI-driven dashboards stakeholders can actually act on.",
-      "My earlier software engineering foundation helps me write clean, maintainable queries and understand how data flows through real applications—while keeping my career squarely focused on Data Analytics and Business Intelligence."
-    ],
-    highlights: [
-      { label: "Primary Focus", value: "Data Analytics & BI" },
-      { label: "Core Stack", value: "Python, SQL, Excel, Power BI, Tableau" },
-      { label: "Academic Base", value: "B.Sc. Computer Science" },
-      { label: "Location", value: "Kozhikode, Kerala, India" }
-    ]
-  },
-
-  skillCategories: [
+  capabilities: [
     {
-      id: "bi",
-      title: "Data Analytics & Business Intelligence",
-      icon: "bar-chart-3",
-      accent: "cyan",
-      description: "Turning structured metrics into executive-ready dashboards and KPI stories.",
-      skills: [
-        "Microsoft Excel",
-        "Power BI",
-        "Tableau",
-        "DAX",
-        "Power Query",
-        "Data Storytelling",
-        "KPI Reporting",
-        "Exploratory Data Analysis"
-      ]
+      num: "01",
+      title: "BI & KPI Dashboards",
+      desc: "Executive-ready Power BI, Tableau, and Excel dashboards built with DAX, Power Query, and clean visual storytelling.",
+      chips: ["Power BI", "Tableau", "DAX", "Power Query", "Excel", "KPI Reporting"],
+      hotChip: "Power BI",
+      chartMode: "verified"
     },
     {
-      id: "prog",
-      title: "Programming & Databases",
-      icon: "database",
-      accent: "blue",
-      description: "Querying, cleaning, transforming, and automating multi-table datasets.",
-      skills: [
-        "Python",
-        "SQL",
-        "PostgreSQL",
-        "MySQL",
-        "Pandas",
-        "NumPy",
-        "ETL",
-        "Data Cleaning & Transformation"
-      ]
+      num: "02",
+      title: "SQL & Relational Analytics",
+      desc: "Multi-table joins, CTEs, subqueries, and window functions across PostgreSQL and MySQL to turn raw schemas into answers.",
+      chips: ["SQL", "PostgreSQL", "MySQL", "CTEs", "Window Functions"],
+      hotChip: "PostgreSQL",
+      chartMode: "delivery"
     },
     {
-      id: "ml",
-      title: "Machine Learning & AI",
-      icon: "brain-circuit",
-      accent: "emerald",
-      description: "Applying statistical reasoning and vision models to real-world problems.",
-      skills: [
-        "Machine Learning",
-        "Deep Learning",
-        "Statistics and Probability",
-        "Image Processing"
-      ]
+      num: "03",
+      title: "Python, EDA & Wrangling",
+      desc: "Automated cleaning, transformation, and exploratory analysis using Pandas and NumPy to validate data quality fast.",
+      chips: ["Python", "Pandas", "NumPy", "ETL", "EDA"],
+      hotChip: "Python",
+      chartMode: "retention"
     },
     {
-      id: "tools",
-      title: "Developer Tools",
-      icon: "wrench",
-      accent: "indigo",
-      description: "Version control, collaboration, and modern AI-assisted workflows.",
-      skills: [
-        "Git",
-        "GitHub",
-        "Prompt Engineering"
-      ]
+      num: "04",
+      title: "Applied ML & Vision",
+      desc: "Practical statistical reasoning, image preprocessing, and deep learning classification pipelines for real-world data.",
+      chips: ["Machine Learning", "Deep Learning", "Statistics", "Image Processing"],
+      hotChip: "Deep Learning",
+      chartMode: "sample"
     }
   ],
 
-  experience: [
+  processSteps: [
     {
-      id: "febno",
-      role: "Data Analyst Intern",
-      company: "Febno Technologies",
-      period: "July 2026 – Present",
-      location: "Kinfra, Kakkanchery",
-      primary: true,
-      badge: "Current · Data Analytics",
-      summary:
-        "Focused on end-to-end data analysis workflows—from raw dataset preparation to stakeholder-ready interactive dashboards.",
-      bullets: [
-        "Data cleaning and transformation to improve accuracy and consistency.",
-        "Exploratory Data Analysis (EDA) to uncover trends, anomalies, and business drivers.",
-        "Interactive dashboard development and visual storytelling.",
-        "KPI reporting aligned with operational and business goals.",
-        "Business intelligence and data visualization across reporting tools.",
-        "Hands-on analytics using Python, Excel, Power BI, and Tableau."
-      ],
-      tools: ["Python", "Excel", "Power BI", "Tableau", "EDA", "KPI Reporting"]
+      num: "01",
+      title: "Ingest & Audit",
+      flap: "FIRST",
+      desc: "Connect relational tables, CSV exports, and operational logs; inspect nulls, duplicates, and schema joins."
     },
     {
-      id: "regional",
-      role: "Junior Software Engineer",
-      company: "Regional Technologies",
-      period: "August 2025 – March 2026",
-      location: "Kozhikode, Kerala",
-      primary: false,
-      badge: "8 Months · Software Foundation",
-      summary:
-        "Built practical engineering discipline that supports clean analytical scripting and collaborative technical delivery.",
-      bullets: [
-        "Coding, testing, debugging, and ongoing application maintenance.",
-        "Cross-functional collaboration and structured technical problem-solving."
-      ],
-      tools: ["Software Engineering", "Testing", "Debugging", "Collaboration"]
+      num: "02",
+      title: "Clean & Model",
+      flap: "NEXT",
+      desc: "Standardize types, build Power Query / Python ETL steps, and define clean KPI measures in SQL or DAX."
+    },
+    {
+      num: "03",
+      title: "Explore & Query",
+      flap: "THEN",
+      desc: "Run exploratory analysis, cohort checks, CTEs, and window functions to surface real business drivers."
+    },
+    {
+      num: "04",
+      title: "Visualize & Ship",
+      flap: "LAST",
+      desc: "Deliver interactive dashboards and concise findings stakeholders can filter and act on immediately."
+    }
+  ],
+
+  toolBoard: [
+    {
+      title: "BI & Analytics",
+      tagStyle: "tag-white",
+      items: [
+        { name: "Microsoft Excel", cat: "Spreadsheets" },
+        { name: "Power BI", cat: "BI Suite" },
+        { name: "Tableau", cat: "Visuals" },
+        { name: "DAX", cat: "Modeling" },
+        { name: "Power Query", cat: "ETL" },
+        { name: "Data Storytelling", cat: "Narrative" },
+        { name: "KPI Reporting", cat: "Metrics" },
+        { name: "Exploratory Analysis", cat: "EDA" }
+      ]
+    },
+    {
+      title: "Python & Databases",
+      tagStyle: "tag-ink",
+      items: [
+        { name: "Python", cat: "Language" },
+        { name: "SQL", cat: "Querying" },
+        { name: "PostgreSQL", cat: "RDBMS" },
+        { name: "MySQL", cat: "RDBMS" },
+        { name: "Pandas", cat: "DataFrames" },
+        { name: "NumPy", cat: "Arrays" },
+        { name: "ETL Pipelines", cat: "Workflow" },
+        { name: "Data Cleaning", cat: "Quality" }
+      ]
+    },
+    {
+      title: "ML, AI & Dev Tools",
+      tagStyle: "tag-acc",
+      items: [
+        { name: "Machine Learning", cat: "Modeling" },
+        { name: "Deep Learning", cat: "Neural Nets" },
+        { name: "Statistics & Prob.", cat: "Math" },
+        { name: "Image Processing", cat: "Vision" },
+        { name: "Git", cat: "Version Ctrl" },
+        { name: "GitHub", cat: "Repos" },
+        { name: "Prompt Engineering", cat: "AI Tools" }
+      ]
     }
   ],
 
@@ -214,15 +149,13 @@ export const PORTFOLIO_DATA = {
     {
       id: "olist",
       number: "01",
+      frameCode: "01A DA 400TX",
       title: "Olist E-Commerce Business Analytics",
-      subtitle: "End-to-end SQL & Python analysis across 9 integrated relational datasets.",
-      category: "Data Analytics · SQL · BI",
-      featured: true,
-      gridClass: "lg:col-span-7 lg:row-span-2",
-      theme: "olist",
+      subtitle: "End-to-end SQL & Python analysis across 9 relational datasets.",
+      category: "SQL · PostgreSQL · Python",
       technologies: ["Python", "SQL", "PostgreSQL", "Advanced Data Analytics"],
       summary:
-        "Analyzed 1.55M+ Brazilian e-commerce records across 9 relational tables to evaluate sales performance, delivery SLA reliability, and customer retention—producing 18 actionable analytical reports.",
+        "Analyzed 1.55M+ Brazilian e-commerce records across 9 integrated relational tables to evaluate sales performance, delivery SLA reliability, and customer retention—producing 18 analytical reports.",
       metrics: [
         { label: "Records Analyzed", value: "1.55M+" },
         { label: "Datasets Integrated", value: "9" },
@@ -232,111 +165,123 @@ export const PORTFOLIO_DATA = {
         { label: "Repeat Customers", value: "3%" }
       ],
       workflow: [
-        "Data integration: unified 9 relational datasets (orders, customers, items, payments, reviews, sellers, products, and geolocation) in PostgreSQL.",
-        "Advanced SQL querying: built multi-table JOINs, CTEs, subqueries, aggregations, and window functions for cohort and SLA analysis.",
-        "Exploratory analysis in Python to validate data quality, check nulls/duplicates, and summarize distributions.",
-        "Generated 18 structured analytical reports covering revenue drivers, delivery efficiency, and repeat-purchase behavior."
+        "Integrated 9 relational datasets (orders, customers, items, payments, reviews, sellers, products, geolocation) in PostgreSQL.",
+        "Built multi-table JOINs, CTEs, subqueries, aggregations, and window functions for cohort and delivery SLA analysis.",
+        "Validated data quality and distributions in Python before generating 18 structured analytical reports."
       ],
       keyFindings: [
-        "R$13.22M+ in total sales analyzed across 1.55M+ operational records.",
-        "Strong fulfillment reliability with 91.89% on-time delivery, leaving 8.11% of orders outside target SLA.",
-        "Only 3% repeat customers, highlighting customer retention as a major lever for sustainable growth."
-      ],
-      businessFocus: [
-        "Customer retention strategy & cohort opportunity",
-        "Sales optimization across orders and payment behavior",
-        "Operational efficiency & on-time delivery monitoring"
+        "R$13.22M+ in sales analyzed across 1.55M+ records.",
+        "91.89% on-time delivery rate, leaving 8.11% outside target SLA.",
+        "3% repeat customer rate—highlighting retention as a major growth lever."
       ],
       screenshotPlaceholder: null
     },
     {
       id: "student-dashboard",
       number: "02",
+      frameCode: "02A DA 400TX",
       title: "Student Analytics Dashboard",
       subtitle: "Interactive Power BI attendance & KPI monitoring dashboard.",
-      category: "Business Intelligence · Power BI",
-      featured: false,
-      gridClass: "lg:col-span-5 lg:row-span-1",
-      theme: "powerbi",
+      category: "Power BI · DAX · Excel",
       technologies: ["Microsoft Excel", "Power BI", "DAX", "Power Query"],
       summary:
-        "Built an interactive student attendance dashboard tracking 5 core attendance KPIs with cleaned, transformed data and responsive slicer filtering.",
+        "Developed an interactive student attendance dashboard tracking 5 core attendance KPIs with cleaned, transformed data and responsive slicer filtering.",
       metrics: [
         { label: "Attendance KPIs", value: "5" },
         { label: "ETL Layer", value: "Power Query" },
         { label: "Calculations", value: "DAX" }
       ],
       workflow: [
-        "Performed data cleaning, standardization, and transformation in Microsoft Excel and Power Query.",
-        "Modeled attendance measures and KPI logic using DAX.",
-        "Designed interactive filters and drill-ready visual layouts for clear KPI reporting."
+        "Cleaned and standardized attendance datasets using Microsoft Excel and Power Query.",
+        "Created DAX measures for 5 core student attendance KPIs.",
+        "Designed interactive filters and KPI reporting visuals for fast stakeholder slicing."
       ],
       keyFindings: [
-        "Centralized 5 key student attendance KPIs into a single interactive view.",
-        "Enabled rapid slice-and-dice filtering across attendance records without manual spreadsheet rework.",
-        "Demonstrated practical end-to-end BI delivery using Excel, Power Query, DAX, and Power BI."
-      ],
-      businessFocus: [
-        "Attendance monitoring & reporting clarity",
-        "Self-service filtering & stakeholder usability"
+        "Unified 5 key student attendance KPIs into a single interactive view.",
+        "Eliminated manual spreadsheet filtering through dynamic Power BI slicers."
       ],
       screenshotPlaceholder:
-        "Placeholder: Drop your actual Power BI Student Attendance Dashboard screenshot at ./assets/student-dashboard.png and wire it in js/data.js."
+        "Placeholder: Drop your actual Power BI Student Attendance Dashboard screenshot at ./assets/student-dashboard.png."
     },
     {
       id: "fracture-detection",
       number: "03",
+      frameCode: "03A DA 400TX",
       title: "AI-Powered Fracture Detection System",
-      subtitle: "Deep learning classification pipeline for medical X-ray imagery.",
-      category: "Machine Learning · Computer Vision",
-      featured: false,
-      gridClass: "lg:col-span-5 lg:row-span-1",
-      theme: "healthcare",
+      subtitle: "Deep learning classification pipeline for medical X-ray images.",
+      category: "Python · ML · Vision",
       technologies: ["Python", "Machine Learning", "Deep Learning", "Image Processing"],
       summary:
-        "Developed an AI-powered fracture detection system that preprocesses medical X-ray images and classifies fracture presence using deep learning techniques.",
+        "Built an AI-powered fracture detection system that preprocesses medical X-ray imagery and classifies bone fracture presence using deep learning techniques.",
       metrics: [
         { label: "Input Modality", value: "X-Ray" },
         { label: "Pipeline", value: "Preprocess → Train → Classify" },
         { label: "Stack", value: "Python / DL" }
       ],
       workflow: [
-        "Image preprocessing: prepared medical X-ray imagery for consistent model ingestion.",
-        "Model training: trained machine learning / deep learning models in Python for visual feature extraction.",
-        "Fracture classification: built the inference flow to assist in identifying bone fractures from X-ray scans."
+        "Implemented image preprocessing on medical X-ray scans in Python.",
+        "Trained machine learning / deep learning models for visual fracture feature extraction.",
+        "Built classification inference to assist in identifying bone fractures."
       ],
       keyFindings: [
-        "Demonstrated end-to-end applied ML workflow from raw image preprocessing through classification.",
-        "Strengthened practical foundations in Python, computer vision, and analytical problem-solving.",
-        "Note: Model accuracy, dataset size, and clinical validation metrics are intentionally omitted until verified."
-      ],
-      businessFocus: [
-        "Applied healthcare AI exploration",
-        "Structured computer vision preprocessing & classification"
+        "Demonstrated end-to-end applied ML workflow from image preprocessing to classification.",
+        "Model accuracy, dataset size, and clinical validation are intentionally omitted until verified."
       ],
       screenshotPlaceholder:
-        "Placeholder: Add a verified architecture diagram or sanitized sample screenshot if desired. No fabricated accuracy or clinical claims are shown."
+        "Placeholder: Add a verified architecture diagram or sample image here. No fabricated accuracy or clinical claims are shown."
+    }
+  ],
+
+  experience: [
+    {
+      role: "Data Analyst Intern",
+      company: "Febno Technologies",
+      period: "July 2026 – Present",
+      location: "Kinfra, Kakkanchery",
+      details:
+        "Data cleaning & transformation · Exploratory Data Analysis (EDA) · Interactive dashboard development · KPI reporting · Business intelligence & visualization with Python, Excel, Power BI, and Tableau."
+    },
+    {
+      role: "Junior Software Engineer",
+      company: "Regional Technologies",
+      period: "August 2025 – March 2026",
+      location: "Kozhikode, Kerala",
+      details:
+        "8 months practical software engineering · Coding, testing, debugging, application maintenance & cross-functional problem-solving."
     }
   ],
 
   education: [
     {
-      id: "diploma",
       degree: "Skill Diploma in Data Analytics",
       institution: "Techno Dot Academy of R&D&I",
       period: "July 2026 – January 2027 (Expected)",
-      status: "In Progress",
-      icon: "award",
-      tags: ["Data Analytics", "Power BI", "SQL", "Python", "Tableau"]
+      status: "In Progress"
     },
     {
-      id: "bsc",
       degree: "B.Sc. Computer Science",
       institution: "Calicut University",
       period: "June 2023 – March 2026",
-      status: "Completed",
-      icon: "graduation-cap",
-      tags: ["Computer Science", "Databases", "Programming", "Problem Solving"]
+      status: "Completed"
+    }
+  ],
+
+  faqs: [
+    {
+      q: "What roles are you currently targeting?",
+      a: "I am actively open to full-time Data Analyst, Business Intelligence (BI) Analyst, and Junior Data Analyst opportunities—on-site in Kerala, across India, or remote."
+    },
+    {
+      q: "What is your strongest technical stack for day-one impact?",
+      a: "Python (Pandas, NumPy), SQL (PostgreSQL, MySQL), Microsoft Excel, Power BI (DAX, Power Query), and Tableau—backed by a B.Sc. in Computer Science."
+    },
+    {
+      q: "How does your Software Engineering experience help as a Data Analyst?",
+      a: "Working 8 months as a Junior Software Engineer taught me clean code structure, debugging discipline, and how production databases and applications generate data—making my ETL and SQL work much more reliable."
+    },
+    {
+      q: "Are the Olist E-Commerce numbers on this site real?",
+      a: "Yes. All KPIs shown for Olist (1.55M+ records, 9 datasets, 18 analytical reports, R$13.22M+ sales, 91.89% on-time delivery, 3% repeat customers) are directly from my project. Any illustrative chart view is explicitly labeled Sample Demo."
     }
   ]
 };
