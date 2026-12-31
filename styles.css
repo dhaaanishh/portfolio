@@ -1,0 +1,437 @@
+/* ==========================================================================
+   Daanish Abdul Azeez — Data Analyst Portfolio Design System
+   Inspired by editorial high-contrast rounded card-stack rhythm + data UI
+   ========================================================================== */
+
+:root {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Light Mode (Reference-inspired crisp editorial contrast) */
+  --bg-page: #070b14;
+  --surface-hero: #f8fafc;
+  --surface-dark: #070b14;
+  --surface-light: #f4f6fa;
+  --surface-card-light: #ffffff;
+  --surface-card-dark: rgba(15, 23, 42, 0.72);
+  --surface-elevated: rgba(15, 23, 42, 0.9);
+  --text-on-light: #0f172a;
+  --text-muted-light: #475569;
+  --text-on-dark: #f1f5f9;
+  --text-muted-dark: #94a3b8;
+  --border-light: rgba(15, 23, 42, 0.1);
+  --border-dark: rgba(148, 163, 184, 0.16);
+  --accent-cyan: #0891b2;
+  --accent-cyan-bright: #22d3ee;
+  --accent-blue: #2563eb;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --nav-bg: rgba(7, 11, 20, 0.78);
+  --nav-border: rgba(148, 163, 184, 0.16);
+  --shadow-soft: 0 24px 60px -24px rgba(2, 6, 23, 0.45);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(15, 23, 42, 0.1);
+}
+
+html.dark {
+  --bg-page: #040712;
+  --surface-hero: #060a17;
+  --surface-dark: #040712;
+  --surface-light: #0b1224;
+  --surface-card-light: rgba(15, 23, 42, 0.78);
+  --surface-card-dark: rgba(15, 23, 42, 0.72);
+  --text-on-light: #f1f5f9;
+  --text-muted-light: #94a3b8;
+  --text-on-dark: #f8fafc;
+  --text-muted-dark: #94a3b8;
+  --border-light: rgba(148, 163, 184, 0.14);
+  --border-dark: rgba(148, 163, 184, 0.14);
+  --accent-cyan: #22d3ee;
+  --accent-blue: #38bdf8;
+  --nav-bg: rgba(4, 7, 18, 0.8);
+  --nav-border: rgba(56, 189, 248, 0.15);
+  --glass-bg: rgba(12, 19, 38, 0.7);
+  --glass-border: rgba(56, 189, 248, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-on-dark);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Scroll Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8 0%, #22d3ee 50%, #10b981 100%);
+  z-index: 100;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+}
+
+/* Adaptive Glass Navbar */
+.site-nav {
+  background: rgba(248, 250, 252, 0.82);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+html.dark .site-nav,
+.site-nav.nav-dark {
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  color: #f1f5f9;
+}
+
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #22d3ee);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-link.active {
+  color: var(--accent-cyan) !important;
+}
+
+/* Layered Card-Stack Section Bands */
+.band-hero {
+  background-color: var(--surface-hero);
+  color: var(--text-on-light);
+  border-bottom-left-radius: 2.25rem;
+  border-bottom-right-radius: 2.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.band-light {
+  background-color: var(--surface-light);
+  color: var(--text-on-light);
+  border-radius: 2.25rem;
+  border: 1px solid var(--border-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.band-dark {
+  background-color: var(--surface-dark);
+  color: var(--text-on-dark);
+  position: relative;
+}
+
+.band-contact {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.12), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.1), transparent 40%),
+    #060a17;
+  color: #f8fafc;
+  border-top-left-radius: 2.5rem;
+  border-top-right-radius: 2.5rem;
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+/* Subtle Data Grid Background */
+.bg-data-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+html:not(.dark) .band-hero .bg-data-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+}
+
+/* Glass Card */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Availability Pulse */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 9px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.status-dot {
+  animation: pulse-ring 2.2s infinite;
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+/* Rotating Title Fade */
+#rotating-title {
+  display: inline-block;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+#rotating-title.is-swapping {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Bento Project Cards */
+.project-card {
+  position: relative;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.94), rgba(6, 10, 23, 0.98));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 28px 65px -24px rgba(14, 165, 233, 0.35);
+}
+
+.project-visual-olist {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.18), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(37, 99, 235, 0.2), transparent 50%),
+    linear-gradient(160deg, #071327 0%, #09182e 50%, #050a14 100%);
+}
+
+.project-visual-powerbi {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.18), transparent 55%),
+    radial-gradient(circle at 10% 90%, rgba(56, 189, 248, 0.12), transparent 50%),
+    linear-gradient(160deg, #171207 0%, #111827 55%, #060912 100%);
+}
+
+.project-visual-healthcare {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.18), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(6, 182, 212, 0.14), transparent 50%),
+    linear-gradient(160deg, #051c19 0%, #0b1623 55%, #050911 100%);
+}
+
+/* Skill Card Hover */
+.skill-card {
+  border-radius: 1.5rem;
+  border: 1px solid var(--border-light);
+  background: var(--surface-card-light);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 20px 45px -20px rgba(34, 211, 238, 0.25);
+}
+
+.skill-pill {
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.skill-pill:hover {
+  transform: translateY(-1px) scale(1.03);
+}
+
+/* Timeline Progress Dot */
+#timeline-progress-line {
+  transition: stroke-dashoffset 0.12s linear;
+}
+
+#timeline-dot {
+  transition: cy 0.12s linear;
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.9));
+}
+
+/* Hero Ambient Bar Chart Motion */
+@keyframes eq-pulse {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.45; }
+  50% { transform: scaleY(1); opacity: 0.95; }
+}
+
+.hero-bar {
+  transform-origin: bottom;
+  animation: eq-pulse 3.6s ease-in-out infinite;
+}
+
+.hero-bar:nth-child(2) { animation-delay: 0.4s; }
+.hero-bar:nth-child(3) { animation-delay: 0.8s; }
+.hero-bar:nth-child(4) { animation-delay: 1.2s; }
+.hero-bar:nth-child(5) { animation-delay: 1.6s; }
+.hero-bar:nth-child(6) { animation-delay: 2.0s; }
+.hero-bar:nth-child(7) { animation-delay: 2.4s; }
+
+/* Custom Desktop Cursor Ring (Reference-inspired, subtle) */
+#cursor-ring {
+  position: fixed;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(56, 189, 248, 0.7);
+  pointer-events: none;
+  z-index: 90;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+  opacity: 0;
+}
+
+#cursor-ring.is-active {
+  opacity: 1;
+}
+
+#cursor-ring.is-hovering {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(34, 211, 238, 0.12);
+  border-color: rgba(34, 211, 238, 0.95);
+}
+
+@media (hover: none), (max-width: 1023px) {
+  #cursor-ring {
+    display: none !important;
+  }
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Tab Active Pill */
+.chart-tab {
+  transition: all 0.2s ease;
+}
+
+.chart-tab.active {
+  background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+  color: #03101d;
+  border-color: transparent;
+  box-shadow: 0 8px 24px -8px rgba(34, 211, 238, 0.6);
+}
+
+/* Form Input Styling */
+.contact-input {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #f8fafc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-input::placeholder {
+  color: #64748b;
+}
+
+.contact-input:focus {
+  outline: none;
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+}
+
+/* Toast Notification */
+#toast {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#toast.is-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #cursor-ring {
+    display: none !important;
+  }
+}
