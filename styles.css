@@ -454,36 +454,29 @@ mark.wipe.is-visible {
 .hero-blended-wrap {
   position: relative;
   z-index: 3;
-  width: min(255px, 60vw);
+  width: min(275px, 64vw);
   margin-inline: auto;
   pointer-events: none;
-  border-radius: 16px 16px 0 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 99%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 99%);
 }
 
 .hero-blended-img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 4.6;
-  object-fit: cover;
-  object-position: top center;
-  transition: filter 0.4s ease, mix-blend-mode 0.3s ease;
+  height: auto;
+  filter: drop-shadow(0 24px 36px rgba(23, 20, 16, 0.24));
+  transition: filter 0.4s ease;
 }
 
 #hero[data-backdrop="bone"] .hero-blended-img {
-  mix-blend-mode: multiply;
-  filter: contrast(1.04) saturate(0.95) brightness(1.04);
+  filter: contrast(1.03) saturate(1.02) drop-shadow(0 24px 36px rgba(23, 20, 16, 0.22));
 }
 
 #hero[data-backdrop="tangerine"] .hero-blended-img {
-  mix-blend-mode: multiply;
-  filter: contrast(1.08) saturate(0.88) brightness(1.05);
+  filter: contrast(1.04) saturate(1.02) drop-shadow(0 24px 36px rgba(58, 26, 14, 0.32));
 }
 
 #hero[data-backdrop="ink"] .hero-blended-img {
-  filter: contrast(1.08) brightness(0.92) saturate(0.92);
+  filter: contrast(1.05) brightness(0.96) drop-shadow(0 22px 38px rgba(255, 91, 46, 0.2));
 }
 
 .hero-metric-accent { color: var(--acc); }
