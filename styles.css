@@ -451,16 +451,43 @@ mark.wipe.is-visible {
   transform: translateY(-3px);
 }
 
-.hero-portrait-card {
+.hero-blended-wrap {
   position: relative;
   z-index: 3;
-  width: min(330px, 78vw);
+  width: min(410px, 86vw);
   margin-inline: auto;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: linear-gradient(165deg, rgba(23, 20, 16, 0.94), rgba(35, 30, 26, 0.98));
-  color: var(--paper);
-  box-shadow: 0 34px 70px -24px rgba(23, 20, 16, 0.55);
+  pointer-events: none;
+  -webkit-mask-image:
+    radial-gradient(ellipse 46% 47% at 50% 48%, #000 30%, rgba(0, 0, 0, 0.65) 55%, transparent 94%);
+  mask-image:
+    radial-gradient(ellipse 46% 47% at 50% 48%, #000 30%, rgba(0, 0, 0, 0.65) 55%, transparent 94%);
+}
+
+.hero-blended-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 0.4s ease, mix-blend-mode 0.3s ease;
+}
+
+#hero[data-backdrop="bone"] .hero-blended-img {
+  filter: sepia(0.14) saturate(0.92) contrast(1.05);
+}
+
+#hero[data-backdrop="tangerine"] .hero-blended-img {
+  mix-blend-mode: multiply;
+  filter: contrast(1.1) saturate(0.82) brightness(1.04);
+}
+
+#hero[data-backdrop="ink"] .hero-blended-img {
+  filter: brightness(0.88) contrast(1.12) saturate(0.85);
+}
+
+.hero-metric-accent { color: var(--acc); }
+.hero-metric-green { color: var(--green); }
+#hero[data-backdrop="tangerine"] .hero-metric-accent,
+#hero[data-backdrop="tangerine"] .hero-metric-green {
+  color: var(--ink);
 }
 
 .swatch-btn {
